@@ -1,5 +1,5 @@
 {
-  "name": "borjineh-motion-gallery",
+  "name": "blorine-crystal-experience",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,8 @@
     "vite": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "three": "latest",
     "gsap": "latest",
-    "@gsap/react": "latest",
     "lenis": "latest",
     "lucide-react": "latest"
   },
