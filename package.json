@@ -1,22 +1,9 @@
 {
-  "name": "blorine-crystal-experience",
-  "version": "1.0.0",
+  "name": "blorine-crystal-site",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "three": "latest",
-    "gsap": "latest",
-    "lenis": "latest",
-    "lucide-react": "latest"
-  },
+  "scripts": {"dev": "vite", "build": "vite", "preview": "vite preview"},
+  "dependencies": {"@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest"},
   "devDependencies": {}
 }
