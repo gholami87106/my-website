@@ -1,107 +1,22 @@
-import React, { useState } from "react";
-import { createRoot } from "react-dom/client";
-import { ArrowLeft, ArrowUpLeft, Menu, X, Sparkles, Gem, Send, Check, ChevronDown } from "lucide-react";
-import "./style.css";
-
-const pieces = [
-  {id:1, name:"کریستال تراش‌خورده", en:"Cut Crystal", type:"کریستال", material:"شیشه با ضریب شکست و شفافیت بالا؛ گاهی دارای اکسید سرب و گاهی بدون سرب", traits:"درخشش چشمگیر، لبه‌های دقیق و شکست نور زیبا", use:"گیلاس، جام، گلدان و ظروف پذیرایی", care:"با دستمال نرم و شوینده ملایم تمیز شود؛ از ضربه و تغییر دمای ناگهانی دور بماند.", shape:"diamond"},
-  {id:2, name:"بلور سودالایم", en:"Soda-lime Glass", type:"شیشه معمولی", material:"ترکیب سیلیس، کربنات سدیم و آهک", traits:"شفاف، کاربردی، اقتصادی و مناسب استفاده روزمره", use:"لیوان، پارچ، کاسه و ظروف خانگی", care:"از شوک حرارتی ناگهانی پرهیز شود؛ قابلیت شست‌وشو بسته به محصول متفاوت است.", shape:"vase"},
-  {id:3, name:"شیشه بوروسیلیکات", en:"Borosilicate Glass", type:"شیشه مقاوم حرارتی", material:"شیشه سیلیکاتی حاوی اکسید بور", traits:"مقاومت بهتر در برابر تغییرات دما و وزن نسبتاً کم", use:"ظروف مخصوص نوشیدنی گرم، قوری و ظروف آزمایشگاهی", care:"مقاومت حرارتی به معنی ضدضربه بودن نیست؛ دستور سازنده را بررسی کنید.", shape:"jug"},
-  {id:4, name:"کریستال بدون سرب", en:"Lead-free Crystal", type:"کریستال مدرن", material:"شیشه با ترکیبات جایگزین مانند اکسیدهای باریم یا روی", traits:"شفافیت و درخشش بالا بدون استفاده از سرب", use:"ظروف لوکس پذیرایی، گلدان و دکوری", care:"برای نگهداری طولانی، شست‌وشوی دستی و خشک‌کردن فوری پیشنهاد می‌شود.", shape:"bowl"},
-  {id:5, name:"شیشه مورانو", en:"Murano Glass", type:"شیشه هنری دست‌ساز", material:"شیشه رنگی که با تکنیک‌های سنتی در کوره شکل می‌گیرد", traits:"رنگ‌های زنده، نقش‌های منحصربه‌فرد و جزئیات دست‌ساز", use:"مجسمه، گلدان، مهره و آثار دکوراتیو", care:"هر قطعه ممکن است ویژگی‌های منحصربه‌فرد داشته باشد؛ با احتیاط جابه‌جا شود.", shape:"art"},
-  {id:6, name:"اپالین", en:"Opaline Glass", type:"شیشه مات و شیری", material:"شیشه با ظاهر نیمه‌شفاف یا مات و رنگ سفید شیری", traits:"پخش ملایم نور، ظاهر لطیف و سطح ابری", use:"ظروف دکوری، گلدان و ظروف سرو", care:"از اسکاچ زبر و مواد ساینده استفاده نشود.", shape:"opal"},
-  {id:7, name:"بلور رنگی", en:"Colored Glass", type:"شیشه رنگی", material:"شیشه‌ای که رنگ آن با افزودن ترکیبات معدنی ایجاد می‌شود", traits:"طیف رنگی متنوع؛ از شفاف تا نیمه‌شفاف", use:"لیوان، گلدان، شمعدان و دکور", care:"برای حفظ ظاهر، از شوینده‌های ملایم استفاده شود.", shape:"colored"},
-  {id:8, name:"شیشه پرس‌شده", en:"Pressed Glass", type:"شیشه قالبی", material:"شیشه شکل‌گرفته با فشار در قالب", traits:"نقوش تکرارشونده، فرم منظم و قیمت معمولاً مناسب‌تر", use:"کاسه، بشقاب، ظرف میوه و ظروف تزئینی", care:"لبه‌ها و قسمت‌های برجسته را هنگام شست‌وشو بررسی کنید.", shape:"pressed"}
-];
-
-function CrystalArt({shape="diamond", small=false}) {
-  return <div className={`art art-${shape} ${small?"art-small":""}`} aria-hidden="true">
-    <div className="art-glow"/><div className="crystal-shape"><i/><b/><em/></div>
-    <span className="spark s1">✦</span><span className="spark s2">✧</span>
-  </div>
-}
-
+import React,{useState} from "react";
+import{createRoot}from"react-dom/client";
+import{ArrowLeft,ArrowUpLeft,Menu,X,ChevronDown,Send,Check,Gem}from"lucide-react";
+import"./style.css";
+const items=[{"id": 1, "name": "کریستال سرب‌دار", "latin": "Lead Crystal", "kind": "کریستال", "material": "شیشه حاوی اکسید سرب؛ مقدار آن بسته به نوع محصول متفاوت است.", "feature": "ضریب شکست و درخشش بالا، وزن نسبتاً زیاد و صدای زنگ‌دار.", "use": "جام، گیلاس، گلدان و ظروف پذیرایی لوکس.", "photo": "https://exhibitorsearch.messefrankfurt.com/images/large/product_pictures/10000001202601/0012120119/1669016740605_133987755.jpg"}, {"id": 2, "name": "کریستال بدون سرب", "latin": "Lead-free Crystal", "kind": "کریستال مدرن", "material": "شیشه با ترکیبات جایگزین مانند اکسید باریم، روی یا پتاسیم.", "feature": "شفافیت و درخشش بالا بدون استفاده از سرب.", "use": "ظروف پذیرایی، گلدان و دکوری‌های ظریف.", "photo": "https://www.waterford.com/-/media/product-images/waterfordamericas/christmas/christmas-2025/night-before-christmas/1078806_waterfordamericas_02_the-night-before-christmas-8in-rose-bowl.jpg"}, {"id": 3, "name": "شیشه سودالایم", "latin": "Soda-lime Glass", "kind": "شیشه معمولی", "material": "ترکیبی از سیلیس، کربنات سدیم و آهک.", "feature": "کاربردی، شفاف و اقتصادی؛ رایج‌ترین نوع شیشه ظروف روزمره.", "use": "لیوان، پارچ، کاسه و ظروف خانگی.", "photo": "https://www.moser.com/variant/eshop/brand/edeeshop/moser/brand/hlavni-motiv/cubism/collection_cubism-20210713-134934-20211027-182749/1000x1000.jpg"}, {"id": 4, "name": "شیشه بوروسیلیکات", "latin": "Borosilicate Glass", "kind": "مقاوم حرارتی", "material": "شیشه سیلیکاتی حاوی اکسید بور.", "feature": "مقاومت بهتر در برابر تغییرات دما نسبت به شیشه معمولی.", "use": "قوری، ظروف نوشیدنی گرم و ظروف آزمایشگاهی.", "photo": "https://dd90ac1f61.clvaw-cdnwnd.com/baa689d1441d06d9611f33ff1a3cd408/200002226-7922379225/FIREWORKS.jpeg?ph=dd90ac1f61"}, {"id": 5, "name": "شیشه هنری مورانو", "latin": "Murano Glass", "kind": "شیشه هنری", "material": "شیشه رنگی که با تکنیک‌های سنتی و به‌صورت هنری شکل داده می‌شود.", "feature": "رنگ‌های زنده و نقش‌های دست‌ساز؛ هر قطعه می‌تواند کمی متفاوت باشد.", "use": "گلدان، مجسمه، مهره و آثار دکوراتیو.", "photo": "https://brilliantglass.nl/cdn/shop/files/diamond_kolekcja.jpg?v=1709747016"}, {"id": 6, "name": "شیشه اپالین", "latin": "Opaline Glass", "kind": "شیشه مات", "material": "شیشه‌ای با ظاهر شیری، مات یا نیمه‌شفاف.", "feature": "پخش نرم نور و جلوه‌ای لطیف و ابری.", "use": "ظروف دکوری، گلدان و ظروف سرو.", "photo": "https://bohemiaua.com.ua/images/blog/102/%D1%87%D1%82%D0%BE_%D1%82%D0%B0%D0%BA%D0%BE%D0%B5_%D0%B1%D0%BE%D0%B3%D0%B5%D0%BC%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE.jpeg"}];
 function App(){
-  const [selected,setSelected] = useState(null);
-  const [menu,setMenu] = useState(false);
-  const [sent,setSent] = useState(false);
-  const [form,setForm] = useState({name:"",phone:"",item:"",message:""});
-  const [filter,setFilter] = useState("همه");
-  const categories=["همه","کریستال","شیشه معمولی","شیشه مقاوم حرارتی","شیشه هنری دست‌ساز","شیشه مات و شیری"];
-  const shown=pieces.filter(p=>filter==="همه"||p.type===filter);
-  const update=(e)=>setForm({...form,[e.target.name]:e.target.value});
-  const submit=(e)=>{e.preventDefault();setSent(true);};
-  return <div className="site">
-    <header className="nav wrap">
-      <a className="brand" href="#home"><span className="brand-mark"><Gem size={20}/></span><span>بلورینه<small>دنیای شفاف زیبایی</small></span></a>
-      <button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="باز کردن منو">{menu?<X/>:<Menu/>}</button>
-      <nav className={menu?"nav-links open":"nav-links"}>
-        <a onClick={()=>setMenu(false)} href="#home">خانه</a><a onClick={()=>setMenu(false)} href="#guide">راهنمای بلورها</a><a onClick={()=>setMenu(false)} href="#collection">گالری نمونه‌ها</a><a onClick={()=>setMenu(false)} href="#order">ثبت سفارش</a>
-      </nav>
-      <a className="nav-cta" href="#order">مشاوره و سفارش <ArrowUpLeft size={16}/></a>
-    </header>
-
-    <main>
-      <section className="hero wrap" id="home">
-        <div className="hero-copy">
-          <div className="eyebrow"><span/> دانشنامه و گالری بلور و شیشه</div>
-          <h1>زیبایی، در <span>شفاف‌ترین</span><br/>جزئیات پنهان است.</h1>
-          <p>از درخشش کریستال‌های تراش‌خورده تا لطافت شیشه‌های هنری؛ با دنیای متنوع بلوریجات آشنا شوید و تفاوت هر جنس را بهتر بشناسید.</p>
-          <div className="hero-actions"><a className="btn-primary" href="#collection">مشاهده گالری <ArrowLeft size={17}/></a><a className="text-link" href="#guide">بیشتر درباره بلورها <ArrowLeft size={15}/></a></div>
-          <div className="hero-note"><span className="note-line"/> انتخاب آگاهانه، زیبایی ماندگار</div>
-        </div>
-        <div className="hero-visual">
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-          <CrystalArt/>
-          <div className="floating-tag"><Sparkles size={16}/><span>درخشش بی‌زمان<small>هنر در دل شفافیت</small></span></div>
-          <div className="visual-index">01 <i/> 08</div>
-        </div>
-        <div className="hero-bottom"><span>SCROLL TO DISCOVER</span><div className="scroll-line"/></div>
-      </section>
-
-      <section className="intro-section" id="guide">
-        <div className="wrap intro-grid">
-          <div><div className="eyebrow"><span/> راهنمای کوتاه</div><h2>بلوریجات؛ فراتر از<br/><span>یک شیشه‌ی ساده</span></h2></div>
-          <div className="intro-text"><p>واژه‌ی بلوریجات در بازار برای گروهی از ظروف شفاف، براق و تزئینی به‌کار می‌رود؛ اما همه‌ی آن‌ها از یک جنس ساخته نشده‌اند. ترکیب مواد اولیه و روش ساخت، روی شفافیت، وزن، درخشش و کاربرد هر قطعه اثر می‌گذارد.</p><p>برای شناخت بهتر، باید تفاوت شیشه‌ی معمولی، کریستال، شیشه‌ی مقاوم حرارتی و نمونه‌های هنری را بدانیم. در این راهنما با چند نوع پرکاربرد آشنا می‌شوید.</p><a className="text-link" href="#collection">آشنایی با نمونه‌ها <ArrowLeft size={15}/></a></div>
-        </div>
-        <div className="wrap facts">
-          <div><strong>۰۱</strong><span>ترکیب مواد اولیه<br/>تعیین‌کننده‌ی ویژگی‌ها</span></div><div><strong>۰۲</strong><span>روش ساخت<br/>تأثیرگذار بر فرم و نقش</span></div><div><strong>۰۳</strong><span>کاربری درست<br/>برای ماندگاری بیشتر</span></div>
-        </div>
-      </section>
-
-      <section className="collection wrap" id="collection">
-        <div className="section-head"><div><div className="eyebrow"><span/> گالری شناخت بلوریجات</div><h2>هر قطعه، <span>داستانی از جنس نور</span></h2><p>روی هر نمونه کلیک کنید تا با جنس، ویژگی‌ها و کاربرد آن آشنا شوید.</p></div><div className="collection-count">08 <small>نمونه منتخب</small></div></div>
-        <div className="filters">{categories.map(c=><button key={c} className={filter===c?"active":""} onClick={()=>setFilter(c)}>{c}</button>)}</div>
-        <div className="cards">{shown.map((p,i)=><button className="piece-card" key={p.id} onClick={()=>setSelected(p)}>
-          <div className="piece-image"><span className="piece-number">0{p.id}</span><CrystalArt shape={p.shape} small/><span className="view-detail">مشاهده مشخصات <ArrowLeft size={14}/></span></div>
-          <div className="piece-info"><div><span className="piece-type">{p.type}</span><h3>{p.name}</h3><small>{p.en}</small></div><span className="round-arrow"><ArrowUpLeft size={17}/></span></div>
-        </button>)}</div>
-        {shown.length===0&&<p className="empty">نمونه‌ای در این دسته پیدا نشد.</p>}
-      </section>
-
-      <section className="care-section">
-        <div className="wrap care-inner"><div className="care-icon"><Sparkles size={27}/></div><div><div className="eyebrow">نکته‌ی نگهداری</div><h2>درخشش بلور را <span>حفظ کنید.</span></h2><p>برای بیشتر ظروف بلوری، دستمال نرم، شوینده‌ی ملایم و خشک‌کردن پس از شست‌وشو انتخاب مناسبی است. همیشه دستور نگهداری سازنده را در اولویت قرار دهید.</p></div><a href="#order" className="btn-outline">راهنمای خرید <ArrowLeft size={16}/></a></div>
-      </section>
-
-      <section className="order-section wrap" id="order">
-        <div className="order-copy"><div className="eyebrow"><span/> در ارتباط باشیم</div><h2>قطعه‌ی شفاف<br/><span>موردنظرتان را پیدا کنید.</span></h2><p>برای دریافت اطلاعات بیشتر، استعلام موجودی یا ثبت درخواست سفارش، فرم روبه‌رو را تکمیل کنید.</p><div className="contact-note"><Gem size={19}/><span>بلورینه<small>زیبایی در جزئیات معنا می‌شود.</small></span></div></div>
-        <form className="order-form" onSubmit={submit}>
-          {sent?<div className="success"><span><Check size={25}/></span><h3>درخواست شما ثبت شد.</h3><p>این فرم در نسخه‌ی نمایشی فقط پیام موفقیت نشان می‌دهد. برای دریافت سفارش واقعی باید به سامانه‌ی پیام یا ایمیل متصل شود.</p><button type="button" className="text-link" onClick={()=>{setSent(false);setForm({name:"",phone:"",item:"",message:""});}}>ثبت درخواست جدید</button></div>:<>
-            <h3>فرم درخواست و سفارش</h3><p>اطلاعات خود را وارد کنید تا درخواستتان آماده‌ی پیگیری باشد.</p>
-            <label>نام و نام خانوادگی<input name="name" value={form.name} onChange={update} placeholder="نام شما" required/></label>
-            <label>شماره تماس<input name="phone" value={form.phone} onChange={update} placeholder="09xxxxxxxxx" inputMode="tel" required/></label>
-            <label>نوع بلوریجات موردنظر<div className="select-wrap"><select name="item" value={form.item} onChange={update} required><option value="">انتخاب کنید</option>{pieces.map(p=><option key={p.id}>{p.name}</option>)}</select><ChevronDown size={16}/></div></label>
-            <label>توضیحات بیشتر<textarea name="message" value={form.message} onChange={update} placeholder="تعداد، رنگ یا توضیحات دلخواه..." rows="3"/></label>
-            <button className="btn-primary submit-btn" type="submit">ثبت درخواست <Send size={16}/></button>
-            <small className="form-disclaimer">فرم نمایشی نمونه‌کار است و هنوز به سرویس ارسال سفارش متصل نشده.</small>
-          </>}
-        </form>
-      </section>
-    </main>
-    <footer><div className="wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark"><Gem size={18}/></span><span>بلورینه<small>دنیای شفاف زیبایی</small></span></a><span>طراحی‌شده برای نمایش هنر و ظرافت بلوریجات</span><a href="#home">بازگشت به بالا ↑</a></div></footer>
-
-    {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="detail-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)} aria-label="بستن"><X/></button><div className="modal-art"><CrystalArt shape={selected.shape}/></div><div className="modal-content"><div className="eyebrow"><span/> شناسنامه‌ی بلور</div><span className="piece-type">{selected.type}</span><h2>{selected.name}</h2><small className="modal-en">{selected.en}</small><p className="modal-description">{selected.traits}</p><dl><div><dt>جنس و ترکیب</dt><dd>{selected.material}</dd></div><div><dt>ویژگی‌ها</dt><dd>{selected.traits}</dd></div><div><dt>کاربردهای رایج</dt><dd>{selected.use}</dd></div><div><dt>روش نگهداری</dt><dd>{selected.care}</dd></div></dl><a className="btn-primary" href="#order" onClick={()=>setSelected(null)}>درخواست این نمونه <ArrowLeft size={16}/></a></div></div></div>}
-  </div>
+ const[active,setActive]=useState(null),[menu,setMenu]=useState(false),[filter,setFilter]=useState("همه"),[sent,setSent]=useState(false),[form,setForm]=useState({name:"",phone:"",type:"",detail:""});
+ const categories=["همه",...new Set(items.map(x=>x.kind))],shown=items.filter(x=>filter==="همه"||x.kind===filter);
+ const change=e=>setForm({...form,[e.target.name]:e.target.value});
+ return <div className="app">
+ <header className="header wrap"><a className="logo" href="#home"><span className="logo-icon"><Gem size={20}/></span><span>بلورینه<small>گالری شناخت بلوریجات</small></span></a><button className="menu-btn" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><nav className={menu?"nav open":"nav"}><a href="#home" onClick={()=>setMenu(false)}>خانه</a><a href="#about" onClick={()=>setMenu(false)}>درباره بلورها</a><a href="#gallery" onClick={()=>setMenu(false)}>گالری</a><a href="#order" onClick={()=>setMenu(false)}>ثبت سفارش</a></nav><a className="head-link" href="#order">درخواست مشاوره <ArrowUpLeft size={16}/></a></header>
+ <main>
+ <section className="hero wrap" id="home"><div className="hero-text"><span className="eyebrow">گالری تخصصی بلوریجات</span><h1>زیبایی در شفافیت،<br/><em>ظرافت در جزئیات.</em></h1><p>از درخشش کریستال تا هنر شیشه‌گری؛ دنیای بلوریجات را بشناسید و با ویژگی‌های هر جنس آشنا شوید.</p><div className="hero-buttons"><a className="primary" href="#gallery">دیدن گالری <ArrowLeft size={16}/></a><a className="simple-link" href="#about">آشنایی با بلورها</a></div></div><div className="hero-photo"><div className="photo-halo"></div><div className="diamond-frame"><img src="https://dolgins.com/_next/image?q=75&url=https%3A%2F%2Fminio-y8ow0kos444ksgsokwckcccw.62.72.3.123.sslip.io%2Fdolgins%2FRound-Diamond-Photo-01JKSFK1V2H2M792JQ7MBZHMRE.jpg&w=3840" alt="عکس واقعی الماس تراش‌خورده"/></div><span className="photo-caption">BRILLIANCE IN EVERY FACET</span><span className="photo-no">01 / 06</span></div><div className="scroll-hint">برای کشف دنیای بلورها اسکرول کنید <span></span></div></section>
+ <section className="about" id="about"><div className="wrap about-grid"><div><span className="eyebrow">آشنایی کوتاه</span><h2>همه‌ی بلورها<br/><em>از یک جنس نیستند.</em></h2></div><div className="about-copy"><p>در گفت‌وگوی روزمره، به بسیاری از ظروف شفاف و درخشان «بلوریجات» می‌گوییم؛ اما این محصولات می‌توانند از انواع مختلف شیشه ساخته شده باشند. ترکیب مواد اولیه و روش ساخت، بر شفافیت، وزن، درخشش و کاربرد آن‌ها اثر می‌گذارد.</p><p>در این مجموعه، نمونه‌هایی از کریستال، شیشه‌های معمولی، مقاوم حرارتی و شیشه‌های هنری را معرفی می‌کنیم تا انتخاب و شناخت دقیق‌تری داشته باشید.</p></div></div></section>
+ <section className="gallery wrap" id="gallery"><div className="gallery-head"><div><span className="eyebrow">منتخب بلورینه</span><h2>گالری <em>بلوریجات</em></h2><p>برای دیدن شناسنامه و ویژگی‌های هر نمونه، روی تصویر آن کلیک کنید.</p></div><span className="gallery-count">۰۶ <small>نمونه منتخب</small></span></div><div className="filters">{categories.map(c=><button key={c} className={filter===c?"selected":""} onClick={()=>setFilter(c)}>{c}</button>)}</div><div className="grid">{shown.map(x=><button className="tile" key={x.id} onClick={()=>setActive(x)}><div className="tile-photo"><img src={x.photo} alt={x.name} loading="lazy"/><span className="tile-number">0{x.id}</span><span className="tile-open">مشاهده مشخصات <ArrowLeft size={14}/></span></div><div className="tile-info"><div><small>{x.kind}</small><h3>{x.name}</h3><span>{x.latin}</span></div><b><ArrowUpLeft size={18}/></b></div></button>)}</div></section>
+ <section className="note"><div className="wrap note-inner"><span className="note-mark">✧</span><div><span className="eyebrow">نگهداری بهتر</span><h2>درخشش بلور، با مراقبت درست ماندگار می‌شود.</h2><p>برای بیشتر ظروف بلوری، دستمال نرم و شوینده ملایم انتخاب مناسبی است. همیشه راهنمای نگهداری محصول را در اولویت قرار دهید.</p></div></div></section>
+ <section className="order wrap" id="order"><div className="order-intro"><span className="eyebrow">ارتباط با ما</span><h2>برای انتخابی<br/><em>شفاف‌تر، همراه شماییم.</em></h2><p>برای دریافت اطلاعات بیشتر یا ثبت درخواست سفارش، فرم روبه‌رو را تکمیل کنید.</p></div><form className="form" onSubmit={e=>{e.preventDefault();setSent(true)}}>{sent?<div className="sent"><Check size={30}/><h3>درخواست ثبت شد</h3><p>این فرم در حال حاضر نمایشی است و برای ارسال واقعی باید به سرویس دریافت سفارش متصل شود.</p><button type="button" className="simple-link" onClick={()=>setSent(false)}>ثبت درخواست تازه</button></div>:<><h3>فرم درخواست</h3><label>نام و نام خانوادگی<input name="name" value={form.name} onChange={change} required placeholder="نام شما"/></label><label>شماره تماس<input name="phone" value={form.phone} onChange={change} required inputMode="tel" placeholder="شماره تماس"/></label><label>نوع بلوریجات<select name="type" value={form.type} onChange={change} required><option value="">انتخاب کنید</option>{items.map(x=><option key={x.id}>{x.name}</option>)}</select><ChevronDown className="select-icon" size={15}/></label><label>توضیحات<textarea name="detail" value={form.detail} onChange={change} rows="3" placeholder="تعداد یا توضیحات دلخواه..."/></label><button className="primary submit" type="submit">ثبت درخواست <Send size={15}/></button><small className="disclaimer">نسخه نمایشی نمونه‌کار؛ هنوز به سامانه ارسال سفارش متصل نیست.</small></>}</form></section>
+ </main><footer><div className="wrap footer"><a className="logo" href="#home"><span className="logo-icon"><Gem size={18}/></span><span>بلورینه<small>گالری شناخت بلوریجات</small></span></a><span>ظرافتی که در شفافیت دیده می‌شود.</span><a href="#home">بازگشت به بالا ↑</a></div></footer>
+ {active&&<div className="overlay" onClick={()=>setActive(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setActive(null)}><X/></button><div className="modal-image"><img src={active.photo} alt={active.name}/></div><div className="modal-info"><span className="eyebrow">شناسنامه محصول</span><small>{active.kind}</small><h2>{active.name}</h2><i>{active.latin}</i><p>{active.feature}</p><dl><div><dt>جنس و ترکیب</dt><dd>{active.material}</dd></div><div><dt>ویژگی‌ها</dt><dd>{active.feature}</dd></div><div><dt>کاربرد</dt><dd>{active.use}</dd></div></dl><a className="primary" href="#order" onClick={()=>setActive(null)}>درخواست این نمونه <ArrowLeft size={15}/></a></div></div></div>}
+ </div>
 }
-
 createRoot(document.getElementById("root")).render(<App/>);
